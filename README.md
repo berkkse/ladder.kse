@@ -96,7 +96,3 @@ ladder-kse/
 - Demo sürümünde yalnızca TON zamanlayıcısı vardır; TOF ve TP henüz eklenmemiştir.
 - Sayıcılar ve SET/RESET bobinleri henüz eklenmemiştir.
 - Üretilen kod gerçek bir PLC'ye yüklenmeden önce hedef donanımın adresleme kurallarına göre doğrulanmalıdır.
-
-## Lisans
-
-Depo henüz bir açık kaynak lisansı içermiyor. GitHub'da yayımlamadan önce kullanım amacınıza uygun bir lisans (örneğin MIT, Apache-2.0 veya GPL-3.0) seçmeniz önerilir.
