@@ -1,60 +1,60 @@
 # LADDER.KSE
 
-LADDER.KSE, Windows üzerinde çalışan sade ve amaç odaklı bir ladder diyagram editörü ve simülatörüdür. Rung oluşturabilir; NO/NC kontak, seviye sensörü, bobin, LED ve motor çıkışları ekleyebilir; girişleri canlı olarak değiştirebilir ve hazırladığınız devreden otomatik program kodu üretebilirsiniz. Uygulama İngilizce açılır ve üst menüden Türkçeye geçirilebilir.
+LADDER.KSE is a streamlined, purpose-built ladder diagram editor and simulator for Windows. You can create rungs; add NO/NC contacts, level sensors, coils, LEDs, and motor outputs; change input states in real time; and automatically generate program code from your circuits. The application starts in English and can be switched to Turkish from the top menu.
 
-## Özellikler
+## Features
 
-- İstenilen sayıda rung oluşturma ve silme
-- Rung içine NO kontak, NC kontak, bobin, LED ve motor ekleme
-- Elemanları rung içinde sağa/sola taşıma
-- Sembol adı ve PLC adresini düzenleme
-- Aynı adrese sahip kontakların ortak giriş durumunu kullanması
-- Aynı sembol adına sahip bobin/çıkış ve kontakların adresini otomatik eşleme
-- Bobin adını taşıyan kontakların çıkışın `0/1` durumunu otomatik takip etmesi
-- Seçili kontağın altına paralel kol ekleme ve mühürleme devresi kurma
-- Paralel kol içinde seri kontak ekleme, taşıma ve silme
-- Ayarlanabilir saniye cinsinden PT değerine sahip TON (on-delay) timer
-- Timer `Done` bitini izleyen otomatik bağlı NO ve NC kontaklar
-- Simülasyonda canlı `IN`, `ET`, `PT` ve `Done` timer durumları
-- Depo seviyesi simülasyonu (`0–100%`)
-- Seviyeye göre otomatik çalışan LOW (`%0–20`) ve HIGH (`%80–100`) sensörleri
-- LOW/HIGH sensörüyle aynı etiketi alan kontakların sensör adresini ve `0/1` durumunu otomatik takip etmesi
-- Rung üzerindeki eleman adına çift tıklayıp `Enter` ile satır içinde yeniden adlandırma
-- Açık **Simülasyonu Başlat/Durdur** kontrolü
-- Girişlerde renkli `0 · LOW · KAPALI` / `1 · HIGH · AÇIK` göstergesi
-- Bobin üzerinde açık `0 · OFF` / `1 · ON` durumu
-- Çıkış etiketi enerjilendiğinde yanıp sönen LED ve dönen motor animasyonu
-- İngilizce ve Türkçe arayüz; başlangıç dili İngilizce
-- Klasik mühendislik yazılımlarını temel alan kompakt ve nötr renkli masaüstü arayüzü
-- Structured Text (IEC 61131-3 mantığı) üretimi
-- Arduino C kodu üretimi
-- Üretilen kodu panoya kopyalama veya dosyaya kaydetme
-- Projeyi `.ladder.json` biçiminde kaydetme ve yeniden açma
-- Klavye kısayolları: `Ctrl+S` kaydet, `Delete` seçili elemanı sil
-- Üst çubukta **Geri al** düğmesi ve `Ctrl+Z` ile son 100 tasarım değişikliğini geri alma
+- Create and delete an unlimited number of rungs
+- Add NO contacts, NC contacts, coils, LEDs, and motors to rungs
+- Move elements left or right within a rung
+- Edit symbol names and PLC addresses
+- Contacts with the same address share a common input state
+- Automatically match the addresses of contacts and coils/outputs with the same symbol name
+- Contacts named after a coil automatically follow the output’s `0/1` state
+- Add a parallel branch below the selected contact to create a seal-in circuit
+- Add, move, and delete series contacts within parallel branches
+- TON (on-delay) timers with adjustable PT values in seconds
+- Automatically linked NO and NC contacts that monitor the timer’s `Done` bit
+- Live `IN`, `ET`, `PT`, and `Done` timer states during simulation
+- Tank level simulation (`0–100%`)
+- Automatic LOW (`0–20%`) and HIGH (`80–100%`) sensors based on the tank level
+- Contacts with the same label as a LOW/HIGH sensor automatically follow the sensor’s address and `0/1` state
+- Rename elements directly inside a rung by double-clicking their names and pressing `Enter`
+- Clearly visible **Start/Stop Simulation** control
+- Color-coded `0 · LOW · OFF` / `1 · HIGH · ON` input indicators
+- Clear `0 · OFF` / `1 · ON` state displayed on coils
+- Blinking LED and rotating motor animations when the corresponding output label is energized
+- English and Turkish interface, with English as the default language
+- Compact, neutral-colored desktop interface inspired by classic engineering software
+- Structured Text generation based on IEC 61131-3 logic
+- Arduino C code generation
+- Copy generated code to the clipboard or save it to a file
+- Save and reopen projects in `.ladder.json` format
+- Keyboard shortcuts: `Ctrl+S` to save and `Delete` to remove the selected element
+- **Undo** button in the top toolbar and `Ctrl+Z` support for undoing the last 100 design changes
 
-## Programı çalıştırma
+## Running the Application
 
-Hazır Windows x64 paketi GitHub deposunun **Releases** bölümünden indirilir. Paket bağımsızdır; ayrıca .NET kurulumu gerektirmez. Kaynak klasörünün yerel kopyasında program `release/LadderKSE.exe` konumundadır.
+The ready-to-use Windows x64 package can be downloaded from the repository’s **Releases** section. The package is self-contained and does not require a separate .NET installation. In a local copy of the source folder, the application is located at `release/LadderKSE.exe`.
 
-## Kaynak koddan çalıştırma
+## Running from Source
 
-Gereksinimler:
+Requirements:
 
-- Windows 10 veya Windows 11
+- Windows 10 or Windows 11
 - .NET 10 SDK
 
 ```powershell
 dotnet run --project src/LadderLab.Desktop/LadderLab.Desktop.csproj
 ```
 
-Release derlemesi:
+Release build:
 
 ```powershell
 dotnet build src/LadderLab.Desktop/LadderLab.Desktop.csproj -c Release
 ```
 
-Tek dosyalık bağımsız Windows paketi:
+Self-contained, single-file Windows package:
 
 ```powershell
 dotnet publish src/LadderLab.Desktop/LadderLab.Desktop.csproj `
@@ -64,35 +64,34 @@ dotnet publish src/LadderLab.Desktop/LadderLab.Desktop.csproj `
   -p:DebugType=None -p:DebugSymbols=false
 ```
 
-## Kullanım
+## Usage
 
-1. Bir rung seçin veya **Yeni rung** düğmesiyle oluşturun.
-2. Araç kutusundan **NO kontak**, **NC kontak**, **Bobin**, **LED** veya **Motor** ekleyin.
-3. Elemanı seçerek sembol adını ve PLC adresini değiştirin.
-   Aynı sembol adını bir bobin/çıkış ve kontakta kullanırsanız kontak adresi otomatik eşlenir.
-4. Üst çubuktan **Start Simulation / Simülasyonu Başlat** düğmesine basın.
-5. Kontak kartındaki açık `0/1` düğmesiyle girişleri değiştirin; çıkışları ve animasyonları izleyin.
-   Mühürleme için START kontağını seçip **Paralel kol** ekleyin; rung'daki çıkış kontağa otomatik atanır.
-   Seviye uygulamalarında LOW/HIGH sensörlerini ekleyip depo seviyesi sürgüsünü hareket ettirin.
-   Gecikmeli çalışma için bir rung'a **TON timer** ekleyin, özelliklerden PT süresini saniye cinsinden ayarlayın ve başka bir rung'da aynı etikete bağlı **Done biti NO/NC** kontağını kullanın.
-6. Sağ panelden Structured Text veya Arduino C kodunu alın.
-7. **Save project / Projeyi kaydet** ile çalışmanızı daha sonra açmak üzere saklayın.
+1. Select an existing rung or create one using the **New Rung** button.
+2. Add a **NO Contact**, **NC Contact**, **Coil**, **LED**, or **Motor** from the toolbox.
+3. Select an element to change its symbol name and PLC address. If you use the same symbol name for a coil/output and a contact, their addresses are matched automatically.
+4. Press **Start Simulation** on the top toolbar.
+5. Change input states using the clear `0/1` button on each contact card, then observe the outputs and animations.  
+   To create a seal-in circuit, select the START contact and add a **Parallel Branch**; the output in the rung is automatically assigned to the branch contact.  
+   For level-control applications, add LOW/HIGH sensors and move the tank-level slider.  
+   For delayed operation, add a **TON Timer** to a rung, set its PT duration in seconds from the properties panel, and use a **Done Bit NO/NC** contact with the same label in another rung.
+6. Get the generated Structured Text or Arduino C code from the right-hand panel.
+7. Use **Save Project** to save your work and reopen it later.
 
-## Proje yapısı
+## Project Structure
 
-```text
+
 ladder-kse/
-├─ src/LadderLab.Desktop/   WPF kaynak kodları
-├─ release/                 Hazır Windows programı
-├─ examples/                Örnek ladder projeleri
-├─ docs/                    Tanıtım görselleri
-├─ LadderKSE.slnx           Visual Studio çözümü
-└─ CHANGELOG.md             Sürüm notları
+├─ src/LadderLab.Desktop/   WPF source code
+├─ release/                 Ready-to-use Windows application
+├─ examples/                Example ladder projects
+├─ docs/                    Promotional images
+├─ LadderKSE.slnx           Visual Studio solution
+└─ CHANGELOG.md             Release notes
 ```
 
-## Mevcut sınırlar
+## Current Limitations
 
-- Bu sürüm seri elemanları ve kontak altındaki paralel kolları destekler.
-- Demo sürümünde yalnızca TON zamanlayıcısı vardır; TOF ve TP henüz eklenmemiştir.
-- Sayıcılar ve SET/RESET bobinleri henüz eklenmemiştir.
-- Üretilen kod gerçek bir PLC'ye yüklenmeden önce hedef donanımın adresleme kurallarına göre doğrulanmalıdır.
+- This version supports series elements and parallel branches below contacts.
+- The demo version includes only TON timers; TOF and TP timers have not yet been implemented.
+- Counters and SET/RESET coils have not yet been implemented.
+- Before deploying the generated code to a real PLC, it must be validated according to the addressing rules of the target hardware.
