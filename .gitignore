@@ -1,0 +1,34 @@
+# Build outputs
+bin/
+obj/
+publish/
+artifacts/
+
+# Large Windows binaries are published as GitHub Release assets
+release/*.exe
+*.zip
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Test and coverage outputs
+TestResults/
+coverage/
+*.coverage
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local project files
+*.ladder.json
+!examples/*.ladder.json
+
+# Logs
+*.log
