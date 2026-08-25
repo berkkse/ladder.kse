@@ -1,0 +1,43 @@
+{
+  "Title": "TON Motor Demo",
+  "TankLevel": 0,
+  "LowLevelThreshold": 20,
+  "HighLevelThreshold": 80,
+  "Rungs": [
+    {
+      "Elements": [
+        {
+          "Kind": "NormallyOpenContact",
+          "Name": "START",
+          "Address": "I0.0",
+          "InputState": false,
+          "ParallelBranches": []
+        },
+        {
+          "Kind": "TimerOnDelay",
+          "Name": "TIMER_1",
+          "Address": "T1",
+          "PresetMilliseconds": 2000,
+          "ParallelBranches": []
+        }
+      ]
+    },
+    {
+      "Elements": [
+        {
+          "Kind": "TimerDoneNormallyOpenContact",
+          "Name": "TIMER_1",
+          "Address": "T1",
+          "InputState": false,
+          "ParallelBranches": []
+        },
+        {
+          "Kind": "Motor",
+          "Name": "MOTOR_1",
+          "Address": "Q0.0",
+          "ParallelBranches": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>LadderKSE</AssemblyName>
+    <RootNamespace>LadderLab.Desktop</RootNamespace>
+    <Version>0.6.1</Version>
+    <FileVersion>0.6.1.0</FileVersion>
+    <Product>LADDER.KSE</Product>
+    <Description>Purpose-focused Windows ladder editor and simulator with automatic code generation</Description>
+  </PropertyGroup>
+</Project>

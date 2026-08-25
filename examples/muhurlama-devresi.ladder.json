@@ -1,0 +1,51 @@
+{
+  "Title": "Motor Mühürleme Devresi",
+  "TankLevel": 0,
+  "LowLevelThreshold": 20,
+  "HighLevelThreshold": 80,
+  "Rungs": [
+    {
+      "Id": "1a5c0e55-9f62-4cb2-9f65-04ed08977f98",
+      "Elements": [
+        {
+          "Id": "e112b217-a471-4345-91e4-4723b519fb71",
+          "Kind": "NormallyClosedContact",
+          "Name": "STOP",
+          "Address": "I0.1",
+          "InputState": false,
+          "ParallelBranches": []
+        },
+        {
+          "Id": "8e090100-5112-4c4d-a43f-323f84496c95",
+          "Kind": "NormallyOpenContact",
+          "Name": "START",
+          "Address": "I0.0",
+          "InputState": false,
+          "ParallelBranches": [
+            {
+              "Id": "a281e76c-1fe1-4bc4-b3a7-70b4c80e9855",
+              "Elements": [
+                {
+                  "Id": "098caf0a-03aa-4881-9cd0-e792313360e6",
+                  "Kind": "NormallyOpenContact",
+                  "Name": "MOTOR",
+                  "Address": "Q0.0",
+                  "InputState": false,
+                  "ParallelBranches": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Id": "be2d69bb-c3d8-433c-8db3-71db42b4efba",
+          "Kind": "Motor",
+          "Name": "MOTOR",
+          "Address": "Q0.0",
+          "InputState": false,
+          "ParallelBranches": []
+        }
+      ]
+    }
+  ]
+}

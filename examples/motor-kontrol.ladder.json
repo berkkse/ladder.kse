@@ -1,0 +1,45 @@
+{
+  "Title": "Motor Kontrol Örneği",
+  "Rungs": [
+    {
+      "Id": "4b67d3b7-f74e-4c25-a307-cc5993fbf047",
+      "Elements": [
+        {
+          "Id": "c9f74a74-a93e-467c-af94-c61785380289",
+          "Kind": "NormallyOpenContact",
+          "Name": "START",
+          "Address": "I0.0",
+          "InputState": false
+        },
+        {
+          "Id": "88ae6085-1d4c-4ccf-a1eb-288ef53d441a",
+          "Kind": "NormallyClosedContact",
+          "Name": "STOP",
+          "Address": "I0.1",
+          "InputState": false
+        },
+        {
+          "Id": "e0045e67-8cba-407a-9cd8-f3a0cfde0cf0",
+          "Kind": "Coil",
+          "Name": "MOTOR_COIL",
+          "Address": "Q0.0",
+          "InputState": false
+        },
+        {
+          "Id": "d1096b5d-aa64-4371-bc3d-fcc4bfa03ecb",
+          "Kind": "Led",
+          "Name": "RUN_LED",
+          "Address": "Q0.0",
+          "InputState": false
+        },
+        {
+          "Id": "27c40f7c-e711-4606-8f25-e7a2090c5e6a",
+          "Kind": "Motor",
+          "Name": "MOTOR",
+          "Address": "Q0.0",
+          "InputState": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+<Window x:Class="LadderLab.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource WindowTitle}"
+        Width="1420" Height="880" MinWidth="1160" MinHeight="720"
+        WindowStartupLocation="CenterScreen" Background="#D5D8DB"
+        FontFamily="Tahoma" Loaded="Window_Loaded"
+        TextOptions.TextFormattingMode="Display"
+        PreviewKeyDown="Window_PreviewKeyDown">
+    <Window.Resources>
+        <SolidColorBrush x:Key="InkBrush" Color="#20262B"/>
+        <SolidColorBrush x:Key="MutedBrush" Color="#626A70"/>
+        <SolidColorBrush x:Key="LineBrush" Color="#A7ADB2"/>
+        <SolidColorBrush x:Key="OrangeBrush" Color="#356F9F"/>
+        <SolidColorBrush x:Key="GreenBrush" Color="#1A7F45"/>
+        <LinearGradientBrush x:Key="SteelPanelBrush" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#F4F5F6" Offset="0"/>
+            <GradientStop Color="#E6E8EA" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="HeaderSteelBrush" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#F5F6F7" Offset="0"/>
+            <GradientStop Color="#D9DCDF" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="RaisedButtonBrush" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#FFFFFF" Offset="0"/>
+            <GradientStop Color="#E1E3E5" Offset="1"/>
+        </LinearGradientBrush>
+        <SolidColorBrush x:Key="WorkSurfaceBrush" Color="#EEF0F2"/>
+
+        <Style x:Key="PanelStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource SteelPanelBrush}"/>
+            <Setter Property="BorderBrush" Value="#A7ADB2"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style x:Key="EyebrowStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#596168"/>
+            <Setter Property="FontFamily" Value="Tahoma"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+        <Style x:Key="DarkButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource RaisedButtonBrush}"/>
+            <Setter Property="Foreground" Value="#20262B"/>
+            <Setter Property="BorderBrush" Value="#8C9399"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,7"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonFace" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ButtonFace" Property="Background" Value="#E6EEF5"/><Setter TargetName="ButtonFace" Property="BorderBrush" Value="#5D7F9B"/></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="ButtonFace" Property="Background" Value="#C8D2DB"/><Setter TargetName="ButtonFace" Property="Padding" Value="13,8,11,6"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="ButtonFace" Property="Opacity" Value="0.48"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="LightButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource RaisedButtonBrush}"/>
+            <Setter Property="Foreground" Value="#202628"/>
+            <Setter Property="BorderBrush" Value="#8C9399"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="FontFamily" Value="Tahoma"/>
+            <Setter Property="FontSize" Value="9.5"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonFace" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ButtonFace" Property="Background" Value="#E6EEF5"/><Setter TargetName="ButtonFace" Property="BorderBrush" Value="#5D7F9B"/></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="ButtonFace" Property="Background" Value="#C8D2DB"/><Setter TargetName="ButtonFace" Property="Padding" Value="11,8,9,6"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="ButtonFace" Property="Opacity" Value="0.48"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ToolButtonStyle" TargetType="Button" BasedOn="{StaticResource LightButtonStyle}">
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style x:Key="CodeTabStyle" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="#303739"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="TabBorder" Background="#E6E8EA" BorderBrush="#A7ADB2" BorderThickness="1" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="TabBorder" Property="Background" Value="White"/>
+                                <Setter TargetName="TabBorder" Property="BorderBrush" Value="#5D7F9B"/>
+                                <Setter Property="Foreground" Value="#202628"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="66"/>
+            <RowDefinition Height="38"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="24"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource HeaderSteelBrush}" BorderBrush="#90979C" BorderThickness="0,0,0,1">
+            <Grid Margin="14,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="34" Height="34" Background="#3E4A52" BorderBrush="#283137" BorderThickness="1" Margin="0,0,10,0">
+                        <TextBlock Text="K" Foreground="White" FontFamily="Consolas" FontSize="19" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel>
+                        <TextBlock Text="LADDER.KSE" Foreground="#20262B" FontWeight="Bold" FontSize="14"/>
+                        <TextBlock Text="{DynamicResource ProductSubtitle}" Foreground="#626A70" FontFamily="Consolas" FontSize="8" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock x:Name="ProjectTitleText" Text="{DynamicResource UntitledProject}" Foreground="#20262B" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="DirtyStateText" Text="{DynamicResource UnsavedChanges}" Foreground="#626A70" FontSize="9" HorizontalAlignment="Center" Margin="0,3,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="{DynamicResource Language}" Foreground="#4F575D" FontSize="9" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <ComboBox x:Name="LanguageComboBox" Width="82" Height="29" SelectedIndex="0" SelectionChanged="LanguageComboBox_SelectionChanged" Margin="0,0,12,0">
+                        <ComboBoxItem Content="English" Tag="en"/>
+                        <ComboBoxItem Content="Türkçe" Tag="tr"/>
+                    </ComboBox>
+                    <Button x:Name="UndoButton" Style="{StaticResource DarkButtonStyle}" Content="{DynamicResource UndoButtonText}" Click="Undo_Click" IsEnabled="False" Margin="0,0,6,0"/>
+                    <Button Style="{StaticResource DarkButtonStyle}" Content="{DynamicResource NewButton}" Click="NewProject_Click" Margin="0,0,6,0"/>
+                    <Button Style="{StaticResource DarkButtonStyle}" Content="{DynamicResource OpenButton}" Click="OpenProject_Click" Margin="0,0,6,0"/>
+                    <Button Style="{StaticResource DarkButtonStyle}" Content="{DynamicResource SaveProjectButton}" Click="SaveProject_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Background="#F4F5F6" BorderBrush="#A7ADB2" BorderThickness="0,0,0,1">
+            <Grid Margin="14,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="SimulationToggleButton" Content="{DynamicResource SimStartButton}" Click="SimulationToggle_Click"
+                            Style="{StaticResource LightButtonStyle}" Padding="10,5" FontSize="9" FontWeight="Bold" Margin="0,0,12,0"/>
+                    <Ellipse x:Name="SimulationStatusDot" Width="8" Height="8" Fill="#9AA6AD" Margin="0,0,7,0"/>
+                    <TextBlock x:Name="SimulationStatusText" Text="{DynamicResource SimStopped}" Foreground="#555E64" FontSize="9" FontWeight="Bold"/>
+                    <TextBlock x:Name="ScanStatusText" Text="  ·  1 rung · 2 elements" Foreground="#626A70" FontFamily="Consolas" FontSize="9"/>
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="{DynamicResource SimHelp}" Foreground="#6B7379" FontSize="9" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="2" Text="{DynamicResource ShortcutHint}" Foreground="#626A70" FontSize="9" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="264"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="348"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource PanelStyle}" Padding="12">
+                <ScrollViewer x:Name="ToolboxScrollViewer" VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Toolbox}" Style="{StaticResource EyebrowStyle}"/>
+                        <TextBlock Text="{DynamicResource AddElementsHeading}" FontSize="15" FontWeight="SemiBold" Margin="0,3,0,4"/>
+                        <TextBlock Text="{DynamicResource AddElementsHelp}" Foreground="#626A70" FontSize="9" TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+                        <Button Style="{StaticResource ToolButtonStyle}" Click="AddRung_Click">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="＋" Foreground="#2F3A41" FontSize="18" Width="30"/><StackPanel><TextBlock Text="{DynamicResource NewRung}"/><TextBlock Text="{DynamicResource NewRungHint}" Foreground="#6D7479" FontSize="8.5" FontWeight="Normal"/></StackPanel></StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource ToolButtonStyle}" Click="AddNoContact_Click">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="—| |—" Foreground="#2F3A41" FontFamily="Consolas" FontSize="14" Width="55"/><StackPanel><TextBlock Text="{DynamicResource NoContact}"/><TextBlock Text="{DynamicResource NoContactHint}" Foreground="#6D7479" FontSize="8.5" FontWeight="Normal"/></StackPanel></StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource ToolButtonStyle}" Click="AddNcContact_Click">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="—|/|—" Foreground="#2F3A41" FontFamily="Consolas" FontSize="14" Width="55"/><StackPanel><TextBlock Text="{DynamicResource NcContact}"/><TextBlock Text="{DynamicResource NcContactHint}" Foreground="#6D7479" FontSize="8.5" FontWeight="Normal"/></StackPanel></StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource ToolButtonStyle}" Click="AddLowLevelSensor_Click">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="—[L↓]—" Foreground="#2F3A41" FontFamily="Consolas" FontSize="13" Width="55"/><StackPanel><TextBlock Text="{DynamicResource LowLevelSensor}"/><TextBlock Text="{DynamicResource LowLevelSensorHint}" Foreground="#6D7479" FontSize="8.5" FontWeight="Normal"/></StackPanel></StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource ToolButtonStyle}" Click="AddHighLevelSensor_Click">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="—[H↑]—" Foreground="#2F3A41" FontFamily="Consolas" FontSize="13" Width="55"/><StackPanel><TextBlock Text="{DynamicResource HighLevelSensor}"/><TextBlock Text="{DynamicResource HighLevelSensorHint}" Foreground="#6D7479" FontSize="8.5" FontWeight="Normal"/></StackPanel></StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource ToolButtonStyle}" Click="AddTimerDoneNoContact_Click">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="—|DN|—" Foreground="#2F3A41" FontFamily="Consolas" FontSize="13" Width="55"/><StackPanel><TextBlock Text="{DynamicResource TimerDoneNoContact}"/><TextBlock Text="{DynamicResource TimerDoneNoContactHint}" Foreground="#6D7479" FontSize="8.5" FontWeight="Normal"/></StackPanel></StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource ToolButtonStyle}" Click="AddTimerDoneNcContact_Click">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="—|/DN|—" Foreground="#2F3A41" FontFamily="Consolas" FontSize="12" Width="55"/><StackPanel><TextBlock Text="{DynamicResource TimerDoneNcContact}"/><TextBlock Text="{DynamicResource TimerDoneNcContactHint}" Foreground="#6D7479" FontSize="8.5" FontWeight="Normal"/></StackPanel></StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource ToolButtonStyle}" Click="AddParallelBranch_Click">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="┌—| |—┐" Foreground="#2F3A41" FontFamily="Consolas" FontSize="13" Width="55"/><StackPanel><TextBlock Text="{DynamicResource ParallelBranch}"/><TextBlock Text="{DynamicResource ParallelBranchHint}" Foreground="#6D7479" FontSize="8.5" FontWeight="Normal"/></StackPanel></StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource ToolButtonStyle}" Click="AddCoil_Click">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="—( )—" Foreground="#2F3A41" FontFamily="Consolas" FontSize="14" Width="55"/><StackPanel><TextBlock Text="{DynamicResource Coil}"/><TextBlock Text="{DynamicResource CoilHint}" Foreground="#6D7479" FontSize="8.5" FontWeight="Normal"/></StackPanel></StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource ToolButtonStyle}" Click="AddTonTimer_Click">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="—[TON]—" Foreground="#2F3A41" FontFamily="Consolas" FontSize="12" Width="55"/><StackPanel><TextBlock Text="{DynamicResource TimerOnDelay}"/><TextBlock Text="{DynamicResource TimerOnDelayHint}" Foreground="#6D7479" FontSize="8.5" FontWeight="Normal"/></StackPanel></StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource ToolButtonStyle}" Click="AddLed_Click">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="—(●)—" Foreground="#2F3A41" FontFamily="Consolas" FontSize="14" Width="55"/><StackPanel><TextBlock Text="{DynamicResource Led}"/><TextBlock Text="{DynamicResource LedHint}" Foreground="#6D7479" FontSize="8.5" FontWeight="Normal"/></StackPanel></StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource ToolButtonStyle}" Click="AddMotor_Click">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="—(M)—" Foreground="#2F3A41" FontFamily="Consolas" FontSize="14" Width="55"/><StackPanel><TextBlock Text="{DynamicResource Motor}"/><TextBlock Text="{DynamicResource MotorHint}" Foreground="#6D7479" FontSize="8.5" FontWeight="Normal"/></StackPanel></StackPanel>
+                        </Button>
+
+                        <TextBlock Text="{DynamicResource ProcessSimulation}" Style="{StaticResource EyebrowStyle}" Margin="0,14,0,8"/>
+                        <Border Background="#F8F9FA" BorderBrush="#A7ADB2" BorderThickness="1" Padding="9">
+                            <StackPanel>
+                                <Grid>
+                                    <TextBlock Text="{DynamicResource TankLevel}" FontWeight="SemiBold" FontSize="10"/>
+                                    <TextBlock x:Name="TankLevelText" Text="0%" Foreground="#2F3A41" FontFamily="Consolas" FontWeight="Bold" FontSize="11" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <ProgressBar x:Name="TankLevelBar" Minimum="0" Maximum="100" Value="0" Height="13" Foreground="#657B8C" Background="#E1E4E6" BorderBrush="#A7ADB2" Margin="0,8,0,5"/>
+                                <Slider x:Name="TankLevelSlider" Minimum="0" Maximum="100" Value="0" TickFrequency="5" IsSnapToTickEnabled="True" ValueChanged="TankLevelSlider_ValueChanged"/>
+                                <TextBlock x:Name="TankThresholdText" Text="LOW: 20% · HIGH: 80%" Foreground="#626A70" FontFamily="Consolas" FontSize="8" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Text="{DynamicResource Edit}" Style="{StaticResource EyebrowStyle}" Margin="0,14,0,8"/>
+                        <UniformGrid Columns="2">
+                            <Button Style="{StaticResource LightButtonStyle}" Content="{DynamicResource MoveLeft}" Click="MoveElementLeft_Click" Margin="0,0,5,6"/>
+                            <Button Style="{StaticResource LightButtonStyle}" Content="{DynamicResource MoveRight}" Click="MoveElementRight_Click" Margin="0,0,0,6"/>
+                            <Button Style="{StaticResource LightButtonStyle}" Content="{DynamicResource DeleteSelected}" Click="DeleteSelectedElement_Click" Margin="0,0,5,0"/>
+                            <Button Style="{StaticResource LightButtonStyle}" Content="{DynamicResource DeleteRung}" Click="DeleteSelectedRung_Click"/>
+                        </UniformGrid>
+
+                        <Border Height="1" Background="#A7ADB2" Margin="0,16,0,13"/>
+                        <TextBlock Text="{DynamicResource ElementProperties}" Style="{StaticResource EyebrowStyle}"/>
+                        <TextBlock x:Name="SelectedElementTypeText" Text="{DynamicResource NoElementSelected}" FontWeight="SemiBold" FontSize="11" Margin="0,7,0,12"/>
+                        <TextBlock Text="{DynamicResource SymbolName}" Foreground="#596168" FontSize="9" Margin="0,0,0,5"/>
+                        <TextBox x:Name="ElementNameBox" Height="29" BorderBrush="#8C9399" BorderThickness="1" Padding="6,4" FontSize="11" IsEnabled="False"/>
+                        <TextBlock Text="{DynamicResource PlcAddress}" Foreground="#596168" FontSize="9" Margin="0,10,0,5"/>
+                        <TextBox x:Name="ElementAddressBox" Height="29" BorderBrush="#8C9399" BorderThickness="1" Padding="6,4" FontFamily="Consolas" FontSize="11" IsEnabled="False"/>
+                        <StackPanel x:Name="TimerPropertiesPanel" Visibility="Collapsed">
+                            <TextBlock Text="{DynamicResource TimerPreset}" Foreground="#596168" FontSize="9" Margin="0,10,0,5"/>
+                            <TextBox x:Name="TimerPresetBox" Height="29" BorderBrush="#8C9399" BorderThickness="1" Padding="6,4" FontFamily="Consolas" FontSize="11"/>
+                            <TextBlock Text="{DynamicResource TimerPresetHint}" Foreground="#626A70" FontSize="8" Margin="0,4,0,0"/>
+                        </StackPanel>
+                        <StackPanel x:Name="TimerBitPropertiesPanel" Visibility="Collapsed">
+                            <TextBlock Text="{DynamicResource TimerBit}" Foreground="#596168" FontSize="9" Margin="0,10,0,5"/>
+                            <TextBox x:Name="TimerBitBox" Text="DONE" Height="29" BorderBrush="#A7ADB2" BorderThickness="1" Padding="6,4" FontFamily="Consolas" FontSize="11" IsReadOnly="True" IsTabStop="False"/>
+                        </StackPanel>
+                        <Button x:Name="ApplyPropertiesButton" Style="{StaticResource LightButtonStyle}" Content="{DynamicResource ApplyChanges}" Click="ApplyProperties_Click" IsEnabled="False" Margin="0,9,0,0"/>
+                        <Button x:Name="ContactStateButton" Style="{StaticResource LightButtonStyle}" Content="{DynamicResource InputStatusDefault}" Click="ContactStateButton_Click" IsEnabled="False" Visibility="Collapsed" Margin="0,7,0,0"/>
+
+                        <Border Background="#E9ECEE" BorderBrush="#A7ADB2" BorderThickness="1" Padding="9" Margin="0,15,0,0">
+                            <TextBlock Text="{DynamicResource EditTip}" Foreground="#596168" FontSize="9" TextWrapping="Wrap" LineHeight="14"/>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <Grid Grid.Column="1" Background="{StaticResource WorkSurfaceBrush}">
+                <Grid.RowDefinitions><RowDefinition Height="54"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                <Border Background="#F4F5F6" BorderBrush="#A7ADB2" BorderThickness="0,0,1,1" Padding="14,0">
+                    <Grid>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{DynamicResource ProgramArea}" Style="{StaticResource EyebrowStyle}"/>
+                            <TextBlock Text="{DynamicResource LadderDiagram}" FontSize="15" FontWeight="SemiBold" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <TextBlock x:Name="SelectedRungText" Text="Selected rung: 001" Foreground="#626A70" FontFamily="Consolas" FontSize="9" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <Button Style="{StaticResource LightButtonStyle}" Content="{DynamicResource AddRungButton}" Click="AddRung_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" Padding="14">
+                    <StackPanel x:Name="RungsPanel" MinWidth="650"/>
+                </ScrollViewer>
+            </Grid>
+
+            <Border Grid.Column="2" Style="{StaticResource PanelStyle}" Padding="12">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="130"/>
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <StackPanel><TextBlock Text="{DynamicResource AutomaticGeneration}" Style="{StaticResource EyebrowStyle}"/><TextBlock Text="{DynamicResource ProgramCode}" FontSize="15" FontWeight="SemiBold" Margin="0,2,0,0"/></StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top"><Ellipse Width="6" Height="6" Fill="#1A7F45" Margin="0,3,5,0"/><TextBlock Text="{DynamicResource Live}" Foreground="#4D595F" FontSize="8" FontWeight="Bold"/></StackPanel>
+                    </Grid>
+                    <UniformGrid Grid.Row="1" Columns="2" Margin="0,14,0,11">
+                        <RadioButton x:Name="StCodeRadio" GroupName="Code" Content="Structured Text" IsChecked="True" Style="{StaticResource CodeTabStyle}" Checked="CodeType_Checked" Margin="0,0,5,0"/>
+                        <RadioButton x:Name="ArduinoCodeRadio" GroupName="Code" Content="Arduino C" Style="{StaticResource CodeTabStyle}" Checked="CodeType_Checked"/>
+                    </UniformGrid>
+                    <Border Grid.Row="2" Background="#20262B" BorderBrush="#727A80" BorderThickness="1" ClipToBounds="True">
+                        <Grid>
+                            <Grid.RowDefinitions><RowDefinition Height="32"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                            <Grid Background="#30383E"><TextBlock x:Name="CodeFileNameText" Text="main.st" Foreground="#D3D7DA" FontFamily="Consolas" FontSize="9" Margin="11,0" VerticalAlignment="Center"/><TextBlock Text="UTF-8" Foreground="#A0A7AC" FontFamily="Consolas" FontSize="8" HorizontalAlignment="Right" Margin="0,0,11,0" VerticalAlignment="Center"/></Grid>
+                            <TextBox x:Name="CodeBox" Grid.Row="1" Background="Transparent" Foreground="#E3E6E8" BorderThickness="0" FontFamily="Consolas" FontSize="10.5" IsReadOnly="True" TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" Padding="12"/>
+                        </Grid>
+                    </Border>
+                    <UniformGrid Grid.Row="3" Columns="2" Margin="0,11,0,0">
+                        <Button Style="{StaticResource LightButtonStyle}" Content="{DynamicResource Copy}" Click="CopyCode_Click" Margin="0,0,5,0"/>
+                        <Button Style="{StaticResource LightButtonStyle}" Content="{DynamicResource SaveToFile}" Click="SaveCode_Click"/>
+                    </UniformGrid>
+                    <Grid Grid.Row="4" Margin="0,12,0,8">
+                        <TextBlock Text="{DynamicResource OutputMonitor}" Style="{StaticResource EyebrowStyle}"/>
+                        <TextBlock x:Name="OutputCountText" Text="1 output" Foreground="#626A70" FontSize="9" HorizontalAlignment="Right"/>
+                    </Grid>
+                    <ScrollViewer Grid.Row="5" VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="OutputMonitorPanel"/>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="3" Background="#E5E7E9" BorderBrush="#A7ADB2" BorderThickness="0,1,0,0">
+            <Grid Margin="16,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><Ellipse Width="6" Height="6" Fill="#1A7F45" Margin="0,0,6,0"/><TextBlock x:Name="FooterStatusText" Text="{DynamicResource Ready}" Foreground="#596168" FontSize="9"/></StackPanel>
+                <TextBlock Text="{DynamicResource LogicGenerator}" Foreground="#626A70" FontSize="8" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <TextBlock Text="{DynamicResource DesktopVersion}" Foreground="#626A70" FontSize="8" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

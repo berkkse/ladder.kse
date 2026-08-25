@@ -1,0 +1,50 @@
+{
+  "Title": "Depo Seviye Sensörleri",
+  "TankLevel": 0,
+  "LowLevelThreshold": 20,
+  "HighLevelThreshold": 80,
+  "Rungs": [
+    {
+      "Id": "9c2b73bd-b10a-459f-8d4d-04609dcc5e36",
+      "Elements": [
+        {
+          "Id": "7279b2c3-79e6-4dad-927a-2c4c8d9d580e",
+          "Kind": "LowLevelSensor",
+          "Name": "LOW_LEVEL",
+          "Address": "I0.0",
+          "InputState": false,
+          "ParallelBranches": []
+        },
+        {
+          "Id": "57f10662-42c6-42e5-821d-b7b5b8253249",
+          "Kind": "Led",
+          "Name": "LOW_REACHED",
+          "Address": "Q0.0",
+          "InputState": false,
+          "ParallelBranches": []
+        }
+      ]
+    },
+    {
+      "Id": "ebfbd98d-bcdb-479d-8ac9-79e69acbb70f",
+      "Elements": [
+        {
+          "Id": "66d119a9-1d2d-4ac8-936a-1e44c76dfca4",
+          "Kind": "HighLevelSensor",
+          "Name": "HIGH_LEVEL",
+          "Address": "I0.1",
+          "InputState": false,
+          "ParallelBranches": []
+        },
+        {
+          "Id": "0fa97f5d-78bf-488f-8b23-65ab905dadbc",
+          "Kind": "Led",
+          "Name": "TANK_FULL",
+          "Address": "Q0.1",
+          "InputState": false,
+          "ParallelBranches": []
+        }
+      ]
+    }
+  ]
+}
